@@ -1,6 +1,6 @@
 * text=auto
 *.py text eol=lf
 *.md text eol=lf
-*.bat text eol=crlf
+*.bat -text
 *.mp4 binary
 *.mp3 binary
