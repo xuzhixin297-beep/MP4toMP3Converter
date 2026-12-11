@@ -1,5 +1,5 @@
-.gitattributes -text
 * text=auto
+.gitattributes -text
 *.py text eol=lf
 *.md text eol=lf
 *.bat -text
