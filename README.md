@@ -31,7 +31,7 @@ choco install ffmpeg
 ## 快速开始
 
 ```bash
-git clone https://github.com/xuzhixin297-beep/MP4tpMP3Converter.git
+git clone https://github.com/xuzhixin297-beep/MP4toMP3Converter.git
 cd MP4toMP3Convertor
 ```
 
