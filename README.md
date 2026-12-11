@@ -150,6 +150,12 @@ python -m unittest discover -s tests -v
 
 ## 常见问题
 
+**拖到 `convert.bat` 上没反应，或报 `python: can't open file '...\mp4_to_mp3.py'`？**
+说明 `convert.bat` 同目录下没有 `mp4_to_mp3.py`：脚本靠自身所在目录定位 Python 文件，只把 `.bat` 单独复制到别处就会这样。请用整个解压后的文件夹，把 MP4 拖到文件夹里的 `convert.bat` 上。
+
+**拖上去窗口一闪就没了？**
+成功时窗口会正常停留；失败时脚本会 `pause`。若瞬间关闭且没有 MP3，先在该文件夹按住 Shift 右键打开 PowerShell，手动执行 `convert.bat 视频.mp4` 看具体报错。
+
 **提示找不到 ffmpeg？**
 安装后需要重开终端让 `PATH` 生效，或这样指定：
 

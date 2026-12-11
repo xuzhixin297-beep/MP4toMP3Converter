@@ -1,14 +1,33 @@
 @echo off
-chcp 65001 >nul
 setlocal EnableExtensions
 
-rem 把 MP4 文件（可多选）拖到本文件上，即可在同目录生成 MP3。
-rem 实际转换由同目录的 mp4_to_mp3.py 完成。
+rem ---------------------------------------------------------------
+rem Drag one or more MP4 files onto this file to convert them to MP3
+rem next to the source files.
+rem
+rem Keep this file and mp4_to_mp3.py in the same folder.
+rem NOTE: capture the script folder BEFORE any shift, because SHIFT
+rem also moves %0 and %~dp0 would then point at the dragged file.
+rem ---------------------------------------------------------------
+set "SCRIPT_DIR=%~dp0"
+set "SCRIPT_NAME=mp4_to_mp3.py"
 
 if "%~1"=="" (
     echo.
-    echo   用法：把一个或多个 MP4 文件拖到 convert.bat 图标上。
-    echo   转换后的 MP3 会保存在 MP4 所在目录。
+    echo   Usage: drag one or more MP4 files onto convert.bat
+    echo   The MP3 files are written next to the source MP4 files.
+    echo.
+    pause
+    exit /b 1
+)
+
+if not exist "%SCRIPT_DIR%%SCRIPT_NAME%" (
+    echo.
+    echo   ERROR: %SCRIPT_NAME% was not found in the folder of convert.bat
+    echo          "%SCRIPT_DIR%"
+    echo.
+    echo   convert.bat and %SCRIPT_NAME% must stay in the same folder.
+    echo   Download the whole repository folder, do not copy the .bat alone.
     echo.
     pause
     exit /b 1
@@ -17,24 +36,19 @@ if "%~1"=="" (
 where python >nul 2>nul
 if errorlevel 1 (
     echo.
-    echo   未找到 python 命令。请安装 Python 并勾选 "Add Python to PATH"。
+    echo   ERROR: python was not found in PATH.
+    echo   Install Python 3.9+ from https://www.python.org/downloads/
+    echo   and tick "Add python.exe to PATH" during installation.
     echo.
     pause
     exit /b 1
 )
 
-set "ARGS="
-:collect
-if "%~1"=="" goto run
-set ARGS=%ARGS% "%~1"
-shift
-goto collect
-
-:run
-python "%~dp0mp4_to_mp3.py" %ARGS%
-if errorlevel 1 (
+python "%SCRIPT_DIR%%SCRIPT_NAME%" %*
+set "RC=%ERRORLEVEL%"
+if not "%RC%"=="0" (
     echo.
-    echo   转换过程中有文件失败，请查看上方信息。
+    echo   Some files failed to convert. See the messages above.
     pause
 )
-endlocal
+endlocal & exit /b %RC%
