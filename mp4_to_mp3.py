@@ -47,6 +47,13 @@ def _find_tool(name: str, explicit: str | None) -> str | None:
     if found:
         return found
 
+    # 便携部署：脚本所在目录下的绿色版 ffmpeg（./ffmpeg.exe、./ffmpeg/bin/、./bin/）
+    base = Path(__file__).resolve().parent
+    for rel in (f"{name}.exe", f"ffmpeg/bin/{name}.exe", f"bin/{name}.exe"):
+        c = base / rel
+        if c.is_file():
+            return str(c)
+
     # Windows 上常见的绿色版/安装版位置
     candidates = [
         Path(f"C:/ffmpeg/bin/{name}.exe"),

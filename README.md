@@ -1,4 +1,4 @@
-# MP4 → MP3 Convertor
+# MP4 → MP3 Converter
 
 把 MP4 视频里的音轨转换成 MP3 的小工具：单文件、整目录批量、多线程并行，基于 ffmpeg，**不依赖任何第三方 Python 包**。
 
@@ -27,6 +27,58 @@ choco install ffmpeg
 ```
 
 也可以从 <https://ffmpeg.org/download.html> 下载后把 `bin` 目录加入 `PATH`，或者用 `--ffmpeg` / `--ffprobe` 直接指定 exe 路径。
+
+## 在另一台电脑上（Windows）从零跑起来
+
+需要三样东西：**Python**、**ffmpeg**、**本项目代码**。按顺序做一次，之后就能直接拖文件转换。
+
+### 1. 拿到代码（不用装 git 也行）
+
+- 浏览器打开 <https://github.com/xuzhixin297-beep/MP4toMP3Converter> → 绿色 **Code** 按钮 → **Download ZIP**
+- 解压到一个路径里别带怪字符的目录，例如 `D:\tools\MP4toMP3Converter`
+- 有 git 的话等价于：
+
+```bash
+git clone https://github.com/xuzhixin297-beep/MP4toMP3Converter.git
+cd MP4toMP3Converter
+```
+
+### 2. 装 Python 3.9 或更新版本
+
+- 从 <https://www.python.org/downloads/> 下载安装，**安装第一屏务必勾选 `Add python.exe to PATH`**
+- 装完开一个新的 PowerShell 窗口验证：`python --version` 能打印版本号即成功
+- 如果弹出的是应用商店页面，说明 PATH 没配好，重新运行安装程序选 "Modify" 勾上 Add to PATH
+
+### 3. 装 ffmpeg（真正干活的那个）
+
+任选一种：
+
+```powershell
+# 方式 A：winget（Win10/11 自带），装完新开终端，PATH 里就有 ffmpeg 了
+winget install Gyan.FFmpeg
+```
+
+```text
+# 方式 B：绿色便携版，不污染系统
+下载 ffmpeg 的 Windows 压缩包（https://www.gyan.dev/ffmpeg/builds/ 选 release-full）
+解压后把里面的 bin 目录整个复制到项目文件夹下，形成：
+  D:\tools\MP4toMP3Converter\ffmpeg\bin\ffmpeg.exe
+  D:\tools\MP4toMP3Converter\ffmpeg\bin\ffprobe.exe
+脚本会自动在自身目录下寻找，无需改 PATH。
+```
+
+脚本查找顺序：`--ffmpeg` 指定路径 → 系统 PATH → 脚本所在目录（`ffmpeg\bin\`、`bin\`、同级目录）→ `C:\ffmpeg\bin` 等常见安装位置。所以上面两种方式都不用改代码。
+
+### 4. 运行
+
+**最省事的方式（无需命令行）**：把 MP4 文件直接拖到项目里的 `convert.bat` 图标上，松手就开始转换，MP3 出现在源文件旁边。
+
+**命令行方式**：在项目文件夹里按住 Shift 右键 → "在此处打开 PowerShell 窗口"，然后：
+
+```powershell
+python mp4_to_mp3.py 你的视频.mp4            # 输出到同目录
+python mp4_to_mp3.py D:\videos -o D:\music   # 整个目录，输出到 D:\music
+```
 
 ## 快速开始
 
